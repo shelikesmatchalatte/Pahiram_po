@@ -1,1 +1,3 @@
-<img width="2189" height="1902" alt="diagrampahirampo" src="https://github.com/user-attachments/assets/95c90a66-0626-45d3-b013-668287bd6898" />
+<img width="2285" height="1902" alt="diagrampahirampo (2)" src="https://github.com/user-attachments/assets/fcd2844d-0f47-4512-ab8a-3c29f65766e4" />
+
+

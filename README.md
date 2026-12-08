@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="images/pahiram-po-banner.png" alt="Pahiram Po! Banner" width="600">
-</p>
+
 
 <h1 align="center">Pahiram po!: An Integrated University Resource Borrowing and Real-Time Inventory Platform</h1>
 

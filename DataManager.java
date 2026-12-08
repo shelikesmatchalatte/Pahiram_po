@@ -1,6 +1,0 @@
-/**
- * DataManager
- */
-public class DataManager {
-
-}

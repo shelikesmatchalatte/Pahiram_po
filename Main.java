@@ -1,13 +1,13 @@
 // Main.java
 public class Main {
     public static void main(String[] args) {
-        System.out.println("==================================================");
+        System.out.println("");
         System.out.println("  PAHIRAM PO! - Integrated University Resource    ");
         System.out.println("  Borrowing and Real-Time Inventory Platform      ");
-        System.out.println("==================================================\n");
+        System.out.println("");
 
         // 1. Create a Student user 
-        User student = new Student("25-00248", "Princess Joy Amador");
+        Student student = new Student("25-00248", "Princess Joy Amador", "1234");
         student.login();
         student.viewDashboard();
         System.out.println();

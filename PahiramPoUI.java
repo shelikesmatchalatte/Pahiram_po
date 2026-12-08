@@ -6,15 +6,15 @@ import java.util.List;
 
 public class PahiramPoUI extends JFrame {
     // --- Palette Extracted from "Pahiram po!" Banner ---
-    private static final Color SKY_BLUE_BG       = new Color(165, 224, 245); // Bright sky blue from banner background
-    private static final Color SKY_BLUE_ACCENT   = new Color(56, 163, 219);  // Crisp sky/water blue for primary buttons
-    private static final Color SKY_BLUE_DEEP     = new Color(24, 114, 168);  // Deeper sky blue for hover/secondary accents
-    private static final Color GRASS_GREEN_BG    = new Color(92, 179, 56);   // Vibrant lawn/leaf green
-    private static final Color FOREST_GREEN_DARK = new Color(34, 92, 28);    // Deep green outline/header & dark text
-    private static final Color MINT_CARD_BG      = new Color(236, 248, 224); // Soft fresh green-tinted card surface
-    private static final Color SUNNY_YELLOW      = new Color(255, 226, 71);  // Bright "Pahiram po!" logo yellow
-    private static final Color CREAM_RIBBON_BG   = new Color(254, 249, 206); // Warm cream ribbon/panel tint
-    private static final Color LIME_BANNER_ACC   = new Color(185, 214, 58);  // Yellow-green ribbon/wave accent
+    private static final Color SKY_BLUE_BG       = new Color(165, 224, 245); // background
+    private static final Color SKY_BLUE_ACCENT   = new Color(56, 163, 219);  // buttons
+    private static final Color SKY_BLUE_DEEP     = new Color(24, 114, 168);  // accents
+    private static final Color GRASS_GREEN_BG    = new Color(92, 179, 56);   // background ulit
+    private static final Color FOREST_GREEN_DARK = new Color(34, 92, 28);    // text
+    private static final Color MINT_CARD_BG      = new Color(236, 248, 224); // surface
+    private static final Color SUNNY_YELLOW      = new Color(255, 226, 71);  // logo keneme
+    private static final Color CREAM_RIBBON_BG   = new Color(254, 249, 206); // decoration
+    private static final Color LIME_BANNER_ACC   = new Color(185, 214, 58);  // background ulit
 
     private final List<User> users = new ArrayList<>();
     private final List<Equipment> inventory = new ArrayList<>();
@@ -42,6 +42,7 @@ public class PahiramPoUI extends JFrame {
 
     // Main UI
     private JLabel headerUserLabel;
+    private DefaultComboBoxModel<Equipment> equipmentComboModel;
     private JComboBox<Equipment> equipmentCombo;
     private JSpinner qtySpinner;
     private JTextField dateField;
@@ -77,6 +78,7 @@ public class PahiramPoUI extends JFrame {
         users.add(new Student("25-06905", "John Carl Omega", "1234"));
         users.add(new Student("25-01859", "Phia Taganna", "1234"));
         users.add(new StaffFaculty("FAC-101", "Ms. Fatima Marie Agdon", "1234"));
+        users.add(new StaffFaculty("FAC-102", "Ms. Joy Amador", "1234"));
         users.add(new AdminCustodian("ADMIN-01", "IT Custodian Admin", "IT Dept", "1234"));
         users.add(new AdminCustodian("ADMIN-02", "Property Office Admin", "Property Office", "1234"));
 
@@ -84,6 +86,7 @@ public class PahiramPoUI extends JFrame {
         inventory.add(new Equipment("EQ-002", "AV Dept", "Sony DSLR Camera", 2));
         inventory.add(new Equipment("EQ-003", "IT Dept", "Laptop Unit", 5));
         inventory.add(new Equipment("EQ-004", "Music/Org", "Portable Sound System", 2));
+        inventory.add(new Equipment("EQ-005", "Photography Club", "Canon Camera", 4));
     }
 
     private void buildRootUI() {
@@ -393,7 +396,8 @@ public class PahiramPoUI extends JFrame {
                 "Submit Borrowing Request"
         ));
 
-        equipmentCombo = new JComboBox<>(inventory.toArray(new Equipment[0]));
+        equipmentComboModel = new DefaultComboBoxModel<>(inventory.toArray(new Equipment[0]));
+        equipmentCombo = new JComboBox<>(equipmentComboModel);
         equipmentCombo.setBackground(Color.WHITE);
         equipmentCombo.setForeground(FOREST_GREEN_DARK);
         equipmentCombo.setRenderer(new DefaultListCellRenderer() {
@@ -523,6 +527,10 @@ public class PahiramPoUI extends JFrame {
                 JOptionPane.showMessageDialog(this, "Please choose equipment and a date.");
                 return;
             }
+            if (!equip.checkAvailability(qty)) {
+                JOptionPane.showMessageDialog(this, "Requested quantity exceeds available stock (" + equip.getAvailableQuantity() + ").");
+                return;
+            }
 
             String reqId = String.format("REQ-%03d", reqCounter++);
             BorrowingRequest req = new BorrowingRequest(reqId, currentUser, equip, qty, date);
@@ -538,7 +546,10 @@ public class PahiramPoUI extends JFrame {
                 JOptionPane.showMessageDialog(this, "Select a request to approve.");
                 return;
             }
-            BorrowingRequest req = requests.get(row);
+            String reqId = requestModel.getValueAt(row, 0).toString();
+            BorrowingRequest req = findRequestById(reqId);
+            if (req == null) return;
+
             if (!"PENDING".equals(req.getStatus())) {
                 JOptionPane.showMessageDialog(this, "Only PENDING requests can be approved.");
                 return;
@@ -547,6 +558,8 @@ public class PahiramPoUI extends JFrame {
                 String recId = String.format("REC-%03d", recCounter++);
                 BorrowingRecord rec = new BorrowingRecord(recId, req, req.getDate());
                 records.add(rec);
+            } else {
+                JOptionPane.showMessageDialog(this, "Insufficient available quantity. Request was rejected.");
             }
             refreshAllTables();
         });
@@ -558,7 +571,10 @@ public class PahiramPoUI extends JFrame {
                 JOptionPane.showMessageDialog(this, "Select a request to reject.");
                 return;
             }
-            BorrowingRequest req = requests.get(row);
+            String reqId = requestModel.getValueAt(row, 0).toString();
+            BorrowingRequest req = findRequestById(reqId);
+            if (req == null) return;
+
             if (!"PENDING".equals(req.getStatus())) {
                 JOptionPane.showMessageDialog(this, "Only PENDING requests can be rejected.");
                 return;
@@ -573,6 +589,24 @@ public class PahiramPoUI extends JFrame {
         return main;
     }
 
+    private BorrowingRequest findRequestById(String requestId) {
+        for (BorrowingRequest r : requests) {
+            if (r.getRequestID().equals(requestId)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    private BorrowingRecord findRecordById(String recordId) {
+        for (BorrowingRecord r : records) {
+            if (r.getRecordID().equals(recordId)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
     private void processReturn(boolean isLate) {
         if (!(currentUser instanceof AdminCustodian)) return;
         int row = recordTable.getSelectedRow();
@@ -580,7 +614,10 @@ public class PahiramPoUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Select a borrowing record to process return.");
             return;
         }
-        BorrowingRecord rec = records.get(row);
+        String recId = recordModel.getValueAt(row, 0).toString();
+        BorrowingRecord rec = findRecordById(recId);
+        if (rec == null) return;
+
         if (!"Pending Return".equals(rec.getReturnDate())) {
             JOptionPane.showMessageDialog(this, "This record has already been returned.");
             return;
@@ -616,6 +653,15 @@ public class PahiramPoUI extends JFrame {
     }
 
     private void refreshAllTables() {
+        Equipment selectedEq = (Equipment) equipmentComboModel.getSelectedItem();
+        equipmentComboModel.removeAllElements();
+        for (Equipment eq : inventory) {
+            equipmentComboModel.addElement(eq);
+        }
+        if (selectedEq != null) {
+            equipmentComboModel.setSelectedItem(selectedEq);
+        }
+
         inventoryModel.setRowCount(0);
         for (Equipment eq : inventory) {
             inventoryModel.addRow(new Object[]{

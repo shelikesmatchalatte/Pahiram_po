@@ -87,24 +87,7 @@ To develop an object-oriented Java application that centralizes campus-wide equi
 10. Record Borrowing/Return & Update Equipment Availability
 11. Return to Main Menu / Exit
 
----
 
-## Screenshots & UI Preview
-
-<p align="center">
-  <img src="images/login-screen.png" alt="Login Screen" width="500"><br>
-  <em>Login Screen (Borrower / Admin & Custodian)</em>
-</p>
-
-<p align="center">
-  <img src="images/custodian-dashboard.png" alt="Custodian Dashboard" width="500"><br>
-  <em>Admin / Custodian Dashboard</em>
-</p>
-
-<p align="center">
-  <img src="images/student-dashboard.png" alt="Student Request Dashboard" width="500"><br>
-  <em>Student Borrowing Request & Inventory View</em>
-</p>
 
 ---
 

@@ -1,5 +1,6 @@
 
 
+
 <h1 align="center">Pahiram po!: An Integrated University Resource Borrowing and Real-Time Inventory Platform</h1>
 
 <p align="center">
@@ -87,7 +88,40 @@ To develop an object-oriented Java application that centralizes campus-wide equi
 10. Record Borrowing/Return & Update Equipment Availability
 11. Return to Main Menu / Exit
 
-
-
 ---
 
+<img width="2285" height="1902" alt="readmediagram" src="https://github.com/user-attachments/assets/ea8f6aef-2698-4dcd-b354-52a21114ae00" />
+
+## Project Structure
+```text
+Pahiram_po/
+├── src/
+│   ├── Main.java
+│   ├── User.java
+│   ├── Student.java
+│   ├── StaffFaculty.java
+│   ├── Equipment.java
+│   ├── BorrowingRequest.java
+│   ├── BorrowingRecord.java
+│   ├── Database.java
+│   └── PahiramPoUI.java
+├── images/
+│   └── uml-diagram.png
+├── README.md
+└── .gitignore
+```
+
+## Expected Output & Limitations
+
+### Expected Output
+A functional Java application that enables students, staff, and faculty to check resource availability, submit borrowing requests, monitor request status, and record borrowing and return transactions while demonstrating core Java and OOP principles.
+
+### Project Limitations
+- Limited to a Java-based application.
+- Does **not** include online payment, real-time notifications, biometric authentication, or integration with existing university systems.
+- Approval workflows are simulated within the application, and user/equipment data relies on records entered or stored in the system.
+
+### Running the Project
+```bash
+javac Main.java
+java Main
